@@ -1,0 +1,28 @@
+# 独立最小工程：只依赖 rune 本体，不引入 rune-kit / rune-theme-*，
+# 因为这个 demo 只需要画矩形、圆角和文字，主题色从 rune 自带的 `tok::theme` 拿。
+[package]
+name = "rust-rune-draggable-toolbar-threshold-demo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "c8d492ddab64e6f0040e41f24a019078fd0da410" }
+
+# rune 的 git 依赖里 patch 掉了 wgpu-hal / naga / winit 等底层 crate，
+# 应用侧必须抄同一份 patch，否则只能解析到 crates.io 上的版本，
+# 会和 rune 依赖的类型对不上（同 crate 不同源 = 两个不兼容的类型）。
+[patch.crates-io]
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "c8d492ddab64e6f0040e41f24a019078fd0da410" }
+naga = { git = "https://github.com/anomalyco/rune", rev = "c8d492ddab64e6f0040e41f24a019078fd0da410" }
+winit = { git = "https://github.com/anomalyco/rune", rev = "c8d492ddab64e6f0040e41f24a019078fd0da410" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "c8d492ddab64e6f0040e41f24a019078fd0da410" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "c8d492ddab64e6f0040e41f24a019078fd0da410" }
+accesskit_windows = { git = "https://github.com/anomalyco/rune", rev = "c8d492ddab64e6f0040e41f24a019078fd0da410" }
+accesskit_macos = { git = "https://github.com/anomalyco/rune", rev = "c8d492ddab64e6f0040e41f24a019078fd0da410" }
+accesskit_atspi_common = { git = "https://github.com/anomalyco/rune", rev = "c8d492ddab64e6f0040e41f24a019078fd0da410" }
+accesskit_unix = { git = "https://github.com/anomalyco/rune", rev = "c8d492ddab64e6f0040e41f24a019078fd0da410" }
+
+# 关掉 debug info：wgpu/naga 的调试信息会把 target/ 撑到几个 G，
+# 这个 demo 用不到单步调试。
+[profile.dev]
+debug = 0
